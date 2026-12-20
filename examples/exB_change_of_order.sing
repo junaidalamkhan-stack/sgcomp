@@ -1,0 +1,17 @@
+// Example B (paper, Example 7.4): change of order alone.
+// phi = identity, source lex z>x>y, target lex y>z>x, A = K[z, x+y], S = {z+g, g}.
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+ring src = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g; ideal V = maxideal(1);
+list SD = sourceData(H);
+ring r = 0,(y,z,x),lp;
+map phi = src, z, x, y;                   // identity, by variable names
+ideal Theta = phi(V); ideal PH = phi(H); ideal PS = phi(S);
+"source W (coordinates z,x,y) ="; print(SD[1]);
+"target W' (coordinates y,z,x) ="; print(ordMatrix());
+"E (a permutation matrix, since phi is the identity) ="; print(expMatrix(Theta));
+"---- criterion";
+list L = muCriterion(SD, Theta, PH);
+ideal SB = sagbi(PH); "lead(sagbi(A)) for the target order:"; lead(SB);
+"witness z = (z+g) - g: SGNF(z, S, A) =", SGNF(PS[1]-PS[2], PS, SB);
+quit;

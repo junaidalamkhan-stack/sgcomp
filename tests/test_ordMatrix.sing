@@ -1,0 +1,29 @@
+// Test: ordMatrix() reproduces Singular's own monomial comparison.
+// For each ordering, all pairs of monomials with exponents 0..2 in three
+// variables are compared with Singular's "<" and with the sign of W(b-a).
+LIB "sgcomp.lib";
+list ords = "lp", "dp", "Dp", "wp(1,2,3)", "Wp(2,1,1)", "M(1,1,1,0,0,-1,0,-1,0)",
+            "(a(1,0,2),dp)", "(dp(2),lp(1))", "(lp(1),Dp(2))", "(c,wp(3,1,2))", "(Dp(1),M(2,1,0,1))";
+int o, i, j, a1, a2, a3, bad, total;
+intvec e; list E;
+for (a1=0;a1<=2;a1++) { for (a2=0;a2<=2;a2++) { for (a3=0;a3<=2;a3++) { E[size(E)+1] = intvec(a1,a2,a3); } } }
+for (o = 1; o <= size(ords); o++)
+{
+  execute("ring rr = 0,(x,y,z)," + ords[o] + ";");
+  intmat W = ordMatrix();
+  bad = 0; total = 0;
+  for (i = 1; i <= size(E); i++)
+  {
+    for (j = 1; j <= size(E); j++)
+    {
+      if (i != j)
+      {
+        total++;
+        if ((expToMonomial(E[i]) < expToMonomial(E[j])) != (lexSign(W * (E[j] - E[i])) == 1)) { bad++; }
+      }
+    }
+  }
+  "ordering", ords[o], ": W valid", isOrderMatrix(W), ", comparisons", total, ", mismatches", bad;
+  kill W; kill rr;
+}
+quit;

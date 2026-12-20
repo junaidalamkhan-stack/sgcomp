@@ -1,0 +1,19 @@
+// Example A (paper, Example 7.3): the same-order obstruction.
+// Source and target lex z>x>y; A = K[z, x+y], I = (z, x+y), S = {z+g, g};
+// phi fixes z, x and sends y -> y+z^2.  phi fixes every monomial of in(A),
+// yet phi(S) is not an SG-basis: (H1) fails for g = x+y.
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+ring src = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g; ideal V = maxideal(1);
+list SD = sourceData(H);
+ring r = 0,(z,x,y),lp;                    // sagbigrob.lib needs the name r
+map phi = src, z, x, y+z2;
+ideal Theta = phi(V); ideal PH = phi(H); ideal PS = phi(S);
+"phi(H) =", PH[1], ",", PH[2];
+"---- criterion (Theorem A): (H1) + (H2)";
+list L = muCriterion(SD, Theta, PH);
+"---- consequences";
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+poly w = PS[1]-PS[2];
+"witness phi(z+g) - phi(g) =", w, "  SGNF(w, phi(S), B) =", SGNF(w, PS, SB), " (nonzero: phi(S) is not an SG-basis)";
+quit;

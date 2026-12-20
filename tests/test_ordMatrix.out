@@ -1,0 +1,13 @@
+// Singular session output, 2026-12-20T07:39Z, test_ordMatrix.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+ordering lp : W valid 1 , comparisons 702 , mismatches 0
+ordering dp : W valid 1 , comparisons 702 , mismatches 0
+ordering Dp : W valid 1 , comparisons 702 , mismatches 0
+ordering wp(1,2,3) : W valid 1 , comparisons 702 , mismatches 0
+ordering Wp(2,1,1) : W valid 1 , comparisons 702 , mismatches 0
+ordering M(1,1,1,0,0,-1,0,-1,0) : W valid 1 , comparisons 702 , mismatches 0
+ordering (a(1,0,2),dp) : W valid 1 , comparisons 702 , mismatches 0
+ordering (dp(2),lp(1)) : W valid 1 , comparisons 702 , mismatches 0
+ordering (lp(1),Dp(2)) : W valid 1 , comparisons 702 , mismatches 0
+ordering (c,wp(3,1,2)) : W valid 1 , comparisons 702 , mismatches 0
+ordering (Dp(1),M(2,1,0,1)) : W valid 1 , comparisons 702 , mismatches 0

@@ -1,0 +1,17 @@
+// Singular session output, 2026-12-20T07:39Z, exF_kanwal_khan_necessity.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+phi(H) = z , y    M = z z2 z2
+---- mu criterion
+// (H1) on H: 0   failing indices: 2
+// (H2) on the monoid of LM(H): REJECT
+//    reversal : source exponents 1,0,0 > 0,1,0   have images 1,0,0 and 2,0,0
+// => leading-monomial preservation on A fails (Theorem A)
+---- nu criterion
+// nu exists (rank [G;N] = rank G): 1
+// (H2_nu): ACCEPT
+// => LM(phi(f)) = nu(LM(f)) on A; SG-bases transport (Theorem C)
+lead(sagbi(B)):
+_[1]=z
+_[2]=y
+LM(phi(S)): z y
+SGNF(phi(g)*phi(z+g), phi(S), B) = 0

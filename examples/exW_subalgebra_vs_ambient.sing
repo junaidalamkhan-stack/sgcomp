@@ -1,0 +1,21 @@
+// Example W (paper, Example 7.9): source deglex y>x on K[x,y], target lex u>v,
+// phi: x->u, y->uv.  The pullback is an order, so SG-bases of ideals of A = K[x,y]
+// transport inside B = K[u,uv]; the ambient ideal in K[u,v] behaves differently
+// because LM(phi(x)) = u and LM(phi(y)) = uv are not coprime (Wang-Liu).
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+ring src = 0,(y,x),Dp;
+ideal I = x+1, y; ideal H = y, x; ideal V = maxideal(1);
+"source Groebner basis of I = (x+1, y):"; std(I);
+list SD = sourceData(H);
+ring r = 0,(u,v),lp;
+map phi = src, u*v, u;                    // images of the source variables (y, x)
+ideal Theta = phi(V); ideal PH = phi(H); ideal PS = phi(I);
+list L = muCriterion(SD, Theta, PH);
+ideal SB = sagbi(ideal(u, u*v)); "lead(sagbi(B)), B = K[u, uv]:"; lead(SB);
+"phi(S) =", PS[1], ",", PS[2], "   LM =", leadmonom(PS[1]), leadmonom(PS[2]);
+"is v in in(B)?", algebra_containment(v, lead(SB));
+poly w1 = PS[2]*PS[1]; poly w2 = PS[1]^2 + u*PS[2]; poly w3 = PS[2]^2 - u*v*PS[1];
+"SGNF of three elements of J modulo phi(S) in B:", SGNF(w1, PS, SB), ",", SGNF(w2, PS, SB), ",", SGNF(w3, PS, SB);
+"ambient ideal in K[u,v], reduced Groebner basis:"; option(redSB); std(PS);
+"ambient witness: u*v - v*(u+1) =", PS[2] - v*PS[1];
+quit;

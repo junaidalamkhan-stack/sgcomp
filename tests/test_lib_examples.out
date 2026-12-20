@@ -1,0 +1,154 @@
+// Singular session output, 2026-12-20T07:39Z, test_lib_examples.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+// proc lexSign from lib sgcomp.lib
+EXAMPLE:
+  lexSign(intvec(0,0,-3,5));
+-1
+
+// proc ordMatrix from lib sgcomp.lib
+EXAMPLE:
+  ring r1 = 0,(x,y,z),dp;  print(ordMatrix());
+     1     1     1
+     0     0    -1
+     0    -1     0
+  ring r2 = 0,(x,y,z),(lp(1),wp(2,3)); print(ordMatrix());
+     1     0     0
+     0     2     3
+     0     0    -1
+
+// proc isOrderMatrix from lib sgcomp.lib
+EXAMPLE:
+  isOrderMatrix(intmat(intvec(1,1,1,0),2,2));
+1
+  isOrderMatrix(intmat(intvec(-1,1,1,0),2,2));   // first column not positive
+0
+
+// proc expToMonomial from lib sgcomp.lib
+EXAMPLE:
+  ring r = 0,(x,y,z),dp; expToMonomial(intvec(2,0,1));
+x2z
+
+// proc sourceData from lib sgcomp.lib
+EXAMPLE:
+  ring src = 0,(x,y,z),Dp; ideal H = x+z, y*z+x; sourceData(H);
+[1]:
+   1,1,1,
+   1,0,0,
+   0,1,0 
+[2]:
+   [1]:
+      1,0,0
+   [2]:
+      0,1,1
+
+// proc expMatrix from lib sgcomp.lib
+EXAMPLE:
+  ring r = 0,(x,z,y),Dp; ideal Theta = x, x+y, z; print(expMatrix(Theta));
+     1     1     0
+     0     0     1
+     0     0     0
+
+// proc checkH1 from lib sgcomp.lib
+EXAMPLE:
+  ring src = 0,(z,x,y),lp; ideal H = z, x+y; list SD = sourceData(H);
+  ring r = 0,(z,x,y),lp; ideal Theta = z, x, y+z^2;
+  ideal PH = z, x+y+z^2;                     // phi(H)
+  checkH1(SD, PH, expMatrix(Theta));         // fails for h_2 = x+y
+[1]:
+   0
+[2]:
+   [1]:
+      2
+
+// proc nuExists from lib sgcomp.lib
+EXAMPLE:
+  list G = intvec(2,0), intvec(1,1), intvec(0,2);
+  nuExists(G, list(intvec(2,0), intvec(1,1), intvec(0,2)));
+1
+  nuExists(G, list(intvec(2,0), intvec(1,1), intvec(1,2)));
+0
+
+// proc decideOrder from lib sgcomp.lib
+EXAMPLE:
+  // A = R = K[x,y], H = {x,y}, phi = id, source lex, target deglex:
+  intmat W[2][2] = 1,0, 0,1;  intmat Wp[2][2] = 1,1, 1,0;
+  list G = intvec(1,0), intvec(0,1);
+  decideOrder(W, Wp, G, G);        // reversal: x > y^2 in lex, x < y^2 in deglex
+[1]:
+   REJECT
+[2]:
+   reversal
+[3]:
+   1,-2
+[4]:
+   1,2
+[5]:
+   1,0
+[6]:
+   0,2
+[7]:
+   1,0
+[8]:
+   0,2
+
+// proc decideH2 from lib sgcomp.lib
+EXAMPLE:
+  // Example E of the paper, coordinates (x,y,z):
+  intmat W[3][3]  = 1,1,1, 1,0,0, 0,1,0;     // deglex x>y>z
+  intmat Wp[3][3] = 1,1,1, 1,0,0, 0,0,1;     // deglex x>z>y
+  intmat E[3][3]  = 1,1,0, 0,0,0, 0,0,1;     // M = (x, x, z)
+  decideH2(W, Wp, E, list(intvec(1,0,0), intvec(0,1,1)));
+[1]:
+   ACCEPT
+[2]:
+   2
+[3]:
+   [1]:
+      1,1,2,1
+   [2]:
+      2,2,1,1/2
+
+// proc muCriterion from lib sgcomp.lib
+EXAMPLE:
+  ring src = 0,(x,y,z),Dp;                       // deglex x>y>z
+  ideal H = x+z, y*z+x; list SD = sourceData(H); ideal V = maxideal(1);
+  ring r = 0,(x,z,y),Dp;                         // deglex x>z>y
+  map phi = src, x, x+y, z; ideal Theta = phi(V); ideal PH = phi(H);
+  list L = muCriterion(SD, Theta, PH);
+// (H1) on H: 1   failing indices: none
+// (H2) on the monoid of LM(H): ACCEPT
+// => LM(phi(f)) = mu(LM(f)) on A; SG-bases of all ideals of A transport (Theorems A, B)
+
+// proc nuCriterion from lib sgcomp.lib
+EXAMPLE:
+  ring src = 0,(z,x,y),lp; ideal H = z, x+y; list SD = sourceData(H);
+  ring r = 0,(z,x,y),lp;
+  map phi = src, z, z2, y-z2; ideal PH = phi(H);   // Example F
+  list L = nuCriterion(SD, PH);
+// nu exists (rank [G;N] = rank G): 1
+// (H2_nu): ACCEPT
+// => LM(phi(f)) = nu(LM(f)) on A; SG-bases transport (Theorem C)
+
+// proc sampleH2 from lib sgcomp.lib
+EXAMPLE:
+  intmat W[2][2] = 1,0, 0,1;  intmat Wp[2][2] = 1,1, 1,0;  intmat E[2][2] = 1,0, 0,1;
+  sampleH2(W, Wp, E, list(intvec(1,0), intvec(0,1)), 1);   // no violation visible
+[1]:
+   4
+[2]:
+   empty list
+  sampleH2(W, Wp, E, list(intvec(1,0), intvec(0,1)), 2);   // x versus y^2
+[1]:
+   9
+[2]:
+   [1]:
+      [1]:
+         0,2
+      [2]:
+         1,0
+   [2]:
+      [1]:
+         1,2
+      [2]:
+         2,0
+

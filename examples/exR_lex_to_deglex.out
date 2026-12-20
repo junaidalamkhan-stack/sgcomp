@@ -1,0 +1,23 @@
+// Singular session output, 2026-12-20T07:39Z, exR_lex_to_deglex.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+source Groebner basis S = {x+y2, y}:
+_[1]=y
+_[2]=x+y2
+// (H1) on H: 1   failing indices: none
+// (H2) on the monoid of LM(H): REJECT
+//    reversal : source exponents 1,0 > 0,2   have images 1,0 and 0,2
+// => leading-monomial preservation on A fails (Theorem A)
+bounded sample of comparisons (bound 1, then 2):
+empty list
+[1]:
+   [1]:
+      0,2
+   [2]:
+      1,0
+[2]:
+   [1]:
+      1,2
+   [2]:
+      2,0
+target LM(x+y2) = y2
+witness x = (x+y2) - y*y: SGNF(x, phi(S), R) = x

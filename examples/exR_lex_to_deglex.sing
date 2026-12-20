@@ -1,0 +1,18 @@
+// Example R (paper, Example 7.8): A = R = K[x,y], phi = id,
+// source lex x>y, target deglex x>y.  (H2) fails: x > y^2 versus x < y^2.
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+ring src = 0,(x,y),lp;
+ideal H = x, y; ideal S = x+y2, y; ideal V = maxideal(1);
+"source Groebner basis S = {x+y2, y}:"; std(S);
+list SD = sourceData(H);
+ring r = 0,(x,y),Dp;
+map phi = src, x, y;
+ideal Theta = phi(V); ideal PH = phi(H); ideal PS = phi(S);
+list L = muCriterion(SD, Theta, PH);
+"bounded sample of comparisons (bound 1, then 2):";
+sampleH2(SD[1], ordMatrix(), expMatrix(Theta), SD[2], 1)[2];
+sampleH2(SD[1], ordMatrix(), expMatrix(Theta), SD[2], 2)[2];
+ideal SB = sagbi(maxideal(1));
+"target LM(x+y2) =", leadmonom(PS[1]);
+"witness x = (x+y2) - y*y: SGNF(x, phi(S), R) =", SGNF(x, PS, SB);
+quit;

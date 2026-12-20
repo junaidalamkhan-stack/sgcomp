@@ -1,0 +1,7 @@
+# output of run_all.sh reruns
+*.rerun.out
+tests/_crosscheck_tmp.sing
+__pycache__/
+# editors / OS
+*~
+.DS_Store

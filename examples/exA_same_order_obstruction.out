@@ -1,0 +1,12 @@
+// Singular session output, 2026-12-20T07:39Z, exA_same_order_obstruction.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+phi(H) = z , z2+x+y
+---- criterion (Theorem A): (H1) + (H2)
+// (H1) on H: 0   failing indices: 2
+// (H2) on the monoid of LM(H): ACCEPT
+// => leading-monomial preservation on A fails (Theorem A)
+---- consequences
+lead(sagbi(B)):
+_[1]=z
+_[2]=x
+witness phi(z+g) - phi(g) = z   SGNF(w, phi(S), B) = z  (nonzero: phi(S) is not an SG-basis)

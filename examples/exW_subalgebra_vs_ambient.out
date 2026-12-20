@@ -1,0 +1,19 @@
+// Singular session output, 2026-12-20T07:39Z, exW_subalgebra_vs_ambient.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+source Groebner basis of I = (x+1, y):
+_[1]=x+1
+_[2]=y
+// (H1) on H: 1   failing indices: none
+// (H2) on the monoid of LM(H): ACCEPT
+// => LM(phi(f)) = mu(LM(f)) on A; SG-bases of all ideals of A transport (Theorems A, B)
+lead(sagbi(B)), B = K[u, uv]:
+_[1]=u
+_[2]=uv
+phi(S) = u+1 , uv    LM = u uv
+// x(2)
+is v in in(B)? 0
+SGNF of three elements of J modulo phi(S) in B: 0 , 0 , 0
+ambient ideal in K[u,v], reduced Groebner basis:
+_[1]=v
+_[2]=u+1
+ambient witness: u*v - v*(u+1) = -v

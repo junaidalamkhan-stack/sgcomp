@@ -1,0 +1,37 @@
+// Singular session output, 2026-12-20T07:39Z, exE_central.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+source LM(h1^a h2^b) == x^a (yz)^b, 0<=a,b<=4: mismatches 0
+source LM(S): x2 xyz y2z2
+relation h2^2 = h1*(h1*h2) - h2*(h1^2-h2): 1
+E =
+     1     1     0
+     0     0     1
+     0     0     0
+---- criterion (Theorems A and B)
+// (H1) on H: 1   failing indices: none
+// (H2) on the monoid of LM(H): ACCEPT
+// => LM(phi(f)) = mu(LM(f)) on A; SG-bases of all ideals of A transport (Theorems A, B)
+trace of the decision procedure (row of W, row of W', dim U, lambda):
+[1]:
+   1,1,2,1
+[2]:
+   2,2,1,1/2
+---- on all of R the condition fails (x, y collide and other pairs reverse), so phi is not ambient-compatible
+REJECT reversal   larger 1,0,1  smaller 0,2,0  images 1,1,0 2,0,0
+---- consequences
+lead(sagbi(B)):
+_[1]=x
+_[2]=xz
+target LM(phi(S)): x2 x2z x2z2   predicted mu: x2, x2z, x2z2
+SGNF(phi(h2)^2, first two images, B) = x2z2+2xz2y+z2y2+2x2z+2xzy+x2
+// x(2)^2
+// x(2)
+is z^2 in in(B)? 0   is z in in(B)? 0
+SGNF(phi(h2)^2, phi(S), B) = 0
+SGNF of two further elements of J: 0 , 0
+---- the ambient extension J*T, for contrast
+leading monomials of its reduced Groebner basis:
+_[1]=x2
+_[2]=xzy
+_[3]=xz3
+_[4]=z5

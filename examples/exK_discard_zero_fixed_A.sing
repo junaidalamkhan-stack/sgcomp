@@ -1,0 +1,30 @@
+// Fixed-algebra discard-zero problem (paper, Remark 6.6 and Section 9).
+// (1) Control: A = K[x-y] in K[x,y], phi(x) = phi(y) = u.  Here A meets ker(phi)
+//     in p = (x-y)A, B = K, and every SG-basis transports once zeros are discarded.
+// (2) A = R = K[x,y], lex x>y, phi(x) = phi(y) = u.  The candidate condition
+//     "LM(phi f) = mu(LM f) whenever LM(f) is a standard monomial of p = A cap ker(phi)"
+//     holds, yet the Groebner basis {x+y^3, y^2} has no zero image and does not
+//     transport: u lies in J but is divisible by neither LM(u+u^3) = u^3 nor u^2.
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+"---- (1) control A = K[x-y]";
+ring src = 0,(x,y),lp;
+ideal V = maxideal(1); ideal H1 = x-y;
+ring r = 0,(u),dp;
+map phi = src, u, u;
+ideal PH = phi(H1); "phi(x-y) =", PH[1];
+kill r;
+"---- (2) A = R, kernel and its initial ideal";
+setring src;
+ideal S = x+y3, y2;
+"source Groebner basis (lex x>y):"; std(S);
+ring r = 0,(u),dp;
+map phi = src, u, u;
+ideal PV = phi(V); ideal PS = phi(S);
+"kernel of phi on R:"; setring src; ideal P = kernel(r, phi); P; "in(P) ="; lead(std(P));
+"standard monomials of P are y^b; f with LM(f) = y^b lies in K[y] and LM(phi f) = u^b = mu(y^b)";
+setring r;
+"images of S:", PS[1], ",", PS[2], "   LM:", leadmonom(PS[1]), leadmonom(PS[2]);
+"element of J: phi(x+y3) - u*phi(y2) =", PS[1] - u*PS[2];
+ideal SB = sagbi(maxideal(1));
+"SGNF(u, phi(S), B = K[u]) =", SGNF(u, PS, SB), "  (nonzero: phi(S) is not an SG-basis of J)";
+quit;

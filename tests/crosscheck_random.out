@@ -1,0 +1,11 @@
+instances: 300 (seed 2026); ACCEPT 117, REJECT 183
+Singular and Python agree (verdict, kind, u, witness): 300 / 300
+ACCEPT instances violating a brute-force comparison (bound 3): 0
+
+instances: 2000 (seed 7); ACCEPT 862, REJECT 1138
+Singular and Python agree (verdict, kind, u, witness): 2000 / 2000
+ACCEPT instances violating a brute-force comparison (bound 3): 0
+
+instances: 500 (seed 11, large entries); ACCEPT 223, REJECT 277
+Singular and Python agree (verdict, kind, u, witness): 500 / 500
+(brute-force comparison skipped for large entries)

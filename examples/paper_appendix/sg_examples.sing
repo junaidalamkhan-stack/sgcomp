@@ -1,0 +1,152 @@
+// Corroboration script for the manuscript "SAGBI-Groebner bases under
+// polynomial composition with two monomial orders": Examples A-F, R and W.
+// Revision of the earlier script stage2_examples.sing (archived unchanged in
+// archive_stage2/): the Example A-F, R and E sections are unchanged; the
+// section for Example W (subalgebra coefficients versus ambient coefficients)
+// is new.
+// Singular 4.3.2 with sagbi.lib and sagbigrob.lib (as shipped).
+// sagbigrob.lib refers to a global ring literally named r, so every ring on
+// which SGNF is called is named r; the previous r is killed first.
+// SGNF is used only for corroboration; certification is by the hand proofs.
+LIB "sagbi.lib";
+LIB "sagbigrob.lib";
+int a, b, bad;
+
+"######## Example A: lex z>x>y both sides, y -> y+z^2 ########";
+ring r = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g;
+map phi = r, z, x, y+z2;
+ideal PH = phi(H); ideal PS = phi(S);
+"LM(H) =", lead(H)[1], lead(H)[2], "   LM(phi(H)) =", lead(PH)[1], lead(PH)[2], "   mu(LM(H)) = z, x";
+"(H1) for g fails:", leadmonom(PH[2]) != x;
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+poly w = PS[1]-PS[2]; "witness phi(z+g)-phi(g) =", w, "  SGNF(w, phi(S), B) =", SGNF(w, PS, SB);
+kill r;
+
+"######## Example B: phi = id, source lex z>x>y -> target lex y>z>x ########";
+ring r = 0,(y,z,x),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g;
+"target LM(H):", lead(H)[1], lead(H)[2], "  (source LM(H) = z, x; mu = id)";
+"(H1) for g fails:", leadmonom(g) != x;
+ideal SB = sagbi(H); "lead(sagbi(A)) for target order:"; lead(SB);
+"witness z: SGNF(z, S, A) =", SGNF(z, S, SB);
+kill r;
+
+"######## Example C: lex z>x>y both sides, y -> y+x^2 ########";
+ring r = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g;
+map phi = r, z, x, y+x2;
+ideal PH = phi(H); ideal PS = phi(S);
+"phi(g) =", PH[2], "  LM =", leadmonom(PH[2]), " vs mu(x) = x: (H1) fails:", leadmonom(PH[2]) != x;
+"LM(z^a*phi(g)^b) == z^a*x^(2b) for 0<=a,b<=4:";
+bad = 0;
+for (a=0;a<=4;a++) { for (b=0;b<=4;b++) { if (leadmonom(z^a*PH[2]^b) != z^a*x^(2*b)) {bad=1;} } }
+"  mismatches:", bad;
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+"LM(phi(S)):", lead(PS)[1], lead(PS)[2];
+"is x in in(B)? algebra_containment(x, lead(SB)) =", algebra_containment(x, lead(SB));
+poly w = PS[1]-PS[2]; "z = phi(z+g)-phi(g): SGNF =", SGNF(w, PS, SB);
+poly e1 = z*PS[2] + PS[2]^2; "SGNF(z*phi(g)+phi(g)^2, phi(S), B) =", SGNF(e1, PS, SB);
+kill r;
+
+"######## Example D: lex z>x>y both sides, y -> y^2 ########";
+ring r = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g;
+map phi = r, z, x, y2;
+ideal PH = phi(H); ideal PS = phi(S);
+"phi(S) =", PS[1], ",", PS[2];
+"LM(phi(H)):", lead(PH)[1], lead(PH)[2], " = mu(LM(H)) = z, x: (H1) holds:", (leadmonom(PH[1])==z) && (leadmonom(PH[2])==x);
+bad = 0;
+for (a=0;a<=4;a++) { for (b=0;b<=4;b++) { if (leadmonom(z^a*PH[2]^b) != z^a*x^b) {bad=1;} } }
+"LM(z^a*phi(g)^b) == z^a*x^b, 0<=a,b<=4: mismatches", bad;
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+poly w = PS[1]-PS[2]; "SGNF(z, phi(S), B) =", SGNF(w, PS, SB);
+kill r;
+
+"######## Example F: lex z>x>y both sides, z->z, x->z^2, y->y-z^2 ########";
+ring r = 0,(z,x,y),lp;
+poly g = x+y; ideal H = z, g; ideal S = z+g, g;
+map phi = r, z, z2, y-z2;
+ideal PH = phi(H); ideal PS = phi(S);
+ideal V = maxideal(1); ideal PV = phi(V);
+"phi(H) =", PH[1], ",", PH[2], "   variables (z,x,y) map to", PV[1], ",", PV[2], ",", PV[3], "  so M = (z, z2, z2)";
+"(H2) fails: x < z but mu(x)=z2 > mu(z)=z:", (x < z) && (z2 > z);
+"(H1) fails for g:", leadmonom(PH[2]) != z2;
+"phi(S) =", PS[1], ",", PS[2], "   LM:", lead(PS)[1], lead(PS)[2];
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+kill r;
+
+"######## Example R: A = R = K[x,y], phi = id, source lex x>y -> target deglex x>y ########";
+ring r = 0,(x,y),Dp;
+ideal S = x+y2, y;
+"target LM(x+y2) =", leadmonom(S[1]), " (source lex LM is x)";
+ideal SB = sagbi(maxideal(1));
+"witness x = (x+y2) - y*y: SGNF(x, S, R) =", SGNF(x, S, SB);
+kill r;
+
+"######## Example E: source deglex x>y>z, target deglex x>z>y, phi: x->x, y->x+y, z->z ########";
+ring src = 0,(x,y,z),Dp;
+poly h1 = x+z; poly h2 = y*z+x; ideal Vs = maxideal(1);
+"source LM(h1), LM(h2) =", leadmonom(h1), leadmonom(h2);
+bad = 0;
+for (a=0;a<=4;a++) { for (b=0;b<=4;b++) { if (leadmonom(h1^a*h2^b) != x^a*(y*z)^b) {bad=1;} } }
+"source LM(h1^a h2^b) == x^a (yz)^b, 0<=a,b<=4: mismatches", bad;
+ideal S = h1^2-h2, h1*h2, h2^2;
+"source LM(S):", lead(S)[1], lead(S)[2], lead(S)[3];
+"relation h2^2 = h1*(h1*h2) - h2*(h1^2-h2):", h2^2 == h1*(h1*h2) - h2*(h1^2-h2);
+ring r = 0,(x,z,y),Dp;   // target: deglex with x > z > y
+map phi = src, x, x+y, z;
+poly p1 = phi(h1); poly p2 = phi(h2);
+"phi(h1) =", p1, "  LM =", leadmonom(p1), "   phi(h2) =", p2, "  LM =", leadmonom(p2);
+ideal PV = phi(Vs);
+"M = LM(phi(x)), LM(phi(y)), LM(phi(z)) =", leadmonom(PV[1]), leadmonom(PV[2]), leadmonom(PV[3]);
+"(H1): LM(phi(h1)) == x, LM(phi(h2)) == x*z:", (leadmonom(p1)==x) && (leadmonom(p2)==x*z);
+bad = 0;
+for (a=0;a<=4;a++) { for (b=0;b<=4;b++) { if (leadmonom(p1^a*p2^b) != x^a*(x*z)^b) {bad=1;} } }
+"target LM(phi(h1)^a phi(h2)^b) == x^(a+b) z^b, 0<=a,b<=4: mismatches", bad;
+ideal SB = sagbi(ideal(p1,p2)); "lead(sagbi(B)):"; lead(SB);
+ideal PS = p1^2-p2, p1*p2, p2^2;
+"target LM(phi(S)):", lead(PS)[1], lead(PS)[2], lead(PS)[3], "  predicted mu: x2, x2z, x2z2";
+ideal PS2 = PS[1], PS[2];
+"SGNF(phi(h2)^2, first two images, B) =", SGNF(PS[3], PS2, SB);
+"is z^2 in in(B)?", algebra_containment(z2, lead(SB)), "  is z in in(B)?", algebra_containment(z, lead(SB));
+"SGNF(phi(h2)^2, phi(S), B) =", SGNF(PS[3], PS, SB);
+poly t1 = p1*PS[1]; poly t2 = p2*PS[2] + p1^3*p2;
+"SGNF of two further elements of J:", SGNF(t1, PS, SB), ",", SGNF(t2, PS, SB);
+"ambient collision: x > y in source but M_x = M_y =", leadmonom(PV[1]), leadmonom(PV[2]);
+kill r; kill src;
+
+"######## Example E, Groebner basis in K[s,t] with the induced order wp(1,2) ########";
+ring st = 0,(s,t),wp(1,2);
+ideal Ist = s2-t, s*t;
+option(redSB); std(Ist);
+kill st;
+
+"######## Example E, the ambient extension J*T of the image ideal (for contrast) ########";
+ring r = 0,(x,z,y),Dp;
+poly p1 = x+z; poly p2 = x*z+z*y+x;
+ideal PS = p1^2-p2, p1*p2, p2^2;
+option(redSB); ideal G = std(PS);
+"reduced Groebner basis of the ideal generated by phi(S_E) in K[x,y,z]:"; G;
+"its leading monomials:"; lead(G);
+kill r;
+
+"######## Example W: source deglex y>x on K[x,y], target lex u>v, phi: x->u, y->uv ########";
+ring src = 0,(y,x),Dp;          // deglex with y > x: the pullback of lex u>v along E = (1 1; 0 1)
+ideal I = x+1, y;
+"source Groebner basis of I = (x+1, y):"; std(I);
+ideal Vs = maxideal(1);
+ring r = 0,(u,v),lp;
+map phi = src, u*v, u;          // images of the source variables in the order (y, x)
+ideal PV = phi(Vs);
+"phi(y), phi(x) =", PV[1], ",", PV[2], "   LM =", leadmonom(PV[1]), leadmonom(PV[2]);
+ideal SB = sagbi(ideal(u, u*v)); "lead(sagbi(B)), B = K[u, uv]:"; lead(SB);
+ideal PS = phi(I);
+"phi(S) =", PS[1], ",", PS[2], "   LM =", leadmonom(PS[1]), leadmonom(PS[2]);
+"is v in in(B)?", algebra_containment(v, lead(SB));
+poly w1 = PS[2]*PS[1]; poly w2 = PS[1]^2 + u*PS[2]; poly w3 = PS[2]^2 - u*v*PS[1];
+"SGNF of three elements of J = phi(I) modulo phi(S) in B:", SGNF(w1, PS, SB), ",", SGNF(w2, PS, SB), ",", SGNF(w3, PS, SB);
+"ambient ideal generated by phi(S) in K[u,v], reduced Groebner basis:"; option(redSB); std(PS);
+"ambient witness: v = u*v - v*(u+1) up to sign:", PS[2] - v*PS[1];
+kill r; kill src;
+quit;

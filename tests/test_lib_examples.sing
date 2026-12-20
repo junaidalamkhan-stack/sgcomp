@@ -1,0 +1,6 @@
+// Runs the example section of every procedure of sgcomp.lib.
+LIB "sgcomp.lib";
+example lexSign; example ordMatrix; example isOrderMatrix; example expToMonomial;
+example sourceData; example expMatrix; example checkH1; example nuExists;
+example decideOrder; example decideH2; example muCriterion; example nuCriterion; example sampleH2;
+quit;

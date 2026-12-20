@@ -1,0 +1,36 @@
+// Test: decideOrder / decideH2 on the inputs of python/h2test_rev.py.
+// Expected results are those of python/h2test_rev.out (verdict, kind, u, witness).
+LIB "sgcomp.lib";
+proc show(string title, list rr, string expected)
+{
+  string s = rr[1];
+  if (rr[1] == "REJECT") { s = s + " " + rr[2] + " u=" + string(rr[3]) + " larger=" + string(rr[5]) + " smaller=" + string(rr[6]); }
+  else { s = s + " rank=" + string(rr[2]); }
+  "==== " + title; "  result:   " + s; "  expected: " + expected;
+  "  match:", s == expected;
+}
+intmat LEX3[3][3] = 1,0,0, 0,1,0, 0,0,1;
+intmat LEX2[2][2] = 1,0, 0,1; intmat DLEX2[2][2] = 1,1, 1,0;
+intmat W[3][3]  = 1,1,1, 1,0,0, 0,1,0; intmat Wp[3][3] = 1,1,1, 1,0,0, 0,0,1;
+intmat E[3][3]  = 1,1,0, 0,0,0, 0,0,1;
+show("Example E", decideH2(W, Wp, E, list(intvec(1,0,0), intvec(0,1,1))), "ACCEPT rank=2");
+show("Example R", decideH2(LEX2, DLEX2, LEX2, list(intvec(1,0), intvec(0,1))), "REJECT reversal u=1,-2 larger=1,0 smaller=0,2");
+intmat EA[3][3] = 1,0,2, 0,1,0, 0,0,0;
+show("Example A", decideH2(LEX3, LEX3, EA, list(intvec(1,0,0), intvec(0,1,0))), "ACCEPT rank=2");
+intmat EF[3][3] = 1,2,2, 0,0,0, 0,0,0;
+show("Example F, mu", decideH2(LEX3, LEX3, EF, list(intvec(1,0,0), intvec(0,1,0))), "REJECT reversal u=1,-1 larger=1,0,0 smaller=0,1,0");
+show("Example F, nu", decideOrder(LEX3, LEX3, list(intvec(1,0,0), intvec(0,1,0)), list(intvec(1,0,0), intvec(0,0,1))), "ACCEPT rank=2");
+show("Example C, nu", decideOrder(LEX3, LEX3, list(intvec(1,0,0), intvec(0,1,0)), list(intvec(1,0,0), intvec(0,2,0))), "ACCEPT rank=2");
+"==== nu-relation test: expected 1, 0";
+nuExists(list(intvec(2,0), intvec(1,1), intvec(0,2)), list(intvec(2,0), intvec(1,1), intvec(0,2)));
+nuExists(list(intvec(2,0), intvec(1,1), intvec(0,2)), list(intvec(2,0), intvec(1,1), intvec(1,2)));
+intmat EC[2][2] = 1,1, 0,0;
+show("Collision and reversal", decideH2(LEX2, LEX2, EC, list(intvec(1,0), intvec(0,1))), "REJECT reversal u=1,-2 larger=1,0 smaller=0,2");
+intmat EP[2][2] = 1,0, 0,0;
+show("Pure collision", decideH2(DLEX2, LEX2, EP, list(intvec(0,1))), "REJECT collision u=1 larger=0,1 smaller=0,0");
+intmat WR[2][2] = 3,2, 1,0;      // weights (1/2,1/3) then lex, integralised row by row
+show("Rational source matrix", decideH2(WR, DLEX2, LEX2, list(intvec(1,0), intvec(0,1))), "REJECT reversal u=3,-4 larger=3,0 smaller=0,4");
+intmat WB[2][2] = 1073741824,1073741823, 1,0;    // entries near 2^30: witness exceeds 2^31, returned as bigintmat (printed with ", ")
+show("Large witness (bigint path)", decideOrder(WB, LEX2, list(intvec(3,0), intvec(0,3)), list(intvec(3,0), intvec(0,3))), "REJECT reversal u=-1073741823,1073741825 larger=0, 3221225475 smaller=3221225469, 0");
+show("L = {0}", decideH2(LEX2, LEX2, LEX2, list(intvec(0,0))), "ACCEPT rank=0");
+quit;

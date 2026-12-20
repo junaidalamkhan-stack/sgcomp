@@ -1,0 +1,10 @@
+// Singular session output, 2026-12-20T07:39Z, exD_positive.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+phi(S) = z+x+y2 , x+y2
+// (H1) on H: 1   failing indices: none
+// (H2) on the monoid of LM(H): ACCEPT
+// => LM(phi(f)) = mu(LM(f)) on A; SG-bases of all ideals of A transport (Theorems A, B)
+lead(sagbi(B)):
+_[1]=z
+_[2]=x
+SGNF(z, phi(S), B) = 0

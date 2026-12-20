@@ -1,0 +1,16 @@
+// Singular session output, 2026-12-20T07:39Z, exK_discard_zero_fixed_A.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+---- (1) control A = K[x-y]
+phi(x-y) = 0
+---- (2) A = R, kernel and its initial ideal
+source Groebner basis (lex x>y):
+_[1]=y2
+_[2]=x+y3
+kernel of phi on R:
+P[1]=x-y
+in(P) =
+_[1]=x
+standard monomials of P are y^b; f with LM(f) = y^b lies in K[y] and LM(phi f) = u^b = mu(y^b)
+images of S: u3+u , u2    LM: u3 u2
+element of J: phi(x+y3) - u*phi(y2) = u
+SGNF(u, phi(S), B = K[u]) = u   (nonzero: phi(S) is not an SG-basis of J)

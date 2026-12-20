@@ -1,0 +1,38 @@
+// Example E (paper, Examples 1.1 and 7.2): the central positive example.
+// Source deglex x>y>z on K[x,y,z], target deglex x>z>y, phi: x->x, y->x+y, z->z.
+// A = K[h1, h2], h1 = x+z, h2 = yz+x; I = (h1^2-h2, h1*h2) in A.
+// The exponent matrix is singular and phi is not ambient-compatible (x, y collide),
+// but (H1) and (H2) hold on A, so every SG-basis transports.
+LIB "sgcomp.lib"; LIB "sagbi.lib"; LIB "sagbigrob.lib";
+int a, b, bad;
+ring src = 0,(x,y,z),Dp;
+poly h1 = x+z; poly h2 = y*z+x; ideal H = h1, h2; ideal V = maxideal(1);
+bad = 0;
+for (a=0;a<=4;a++) { for (b=0;b<=4;b++) { if (leadmonom(h1^a*h2^b) != x^a*(y*z)^b) {bad=1;} } }
+"source LM(h1^a h2^b) == x^a (yz)^b, 0<=a,b<=4: mismatches", bad;
+ideal S = h1^2-h2, h1*h2, h2^2;
+"source LM(S):", lead(S)[1], lead(S)[2], lead(S)[3];
+"relation h2^2 = h1*(h1*h2) - h2*(h1^2-h2):", h2^2 == h1*(h1*h2) - h2*(h1^2-h2);
+list SD = sourceData(H);
+ring r = 0,(x,z,y),Dp;                    // target: deglex with x > z > y
+map phi = src, x, x+y, z;
+ideal Theta = phi(V); ideal PH = phi(H); ideal PS = phi(S);
+"E ="; print(expMatrix(Theta));
+"---- criterion (Theorems A and B)";
+list L = muCriterion(SD, Theta, PH);
+"trace of the decision procedure (row of W, row of W', dim U, lambda):"; L[3][3];
+"---- on all of R the condition fails (x, y collide and other pairs reverse), so phi is not ambient-compatible";
+list Lamb = decideH2(SD[1], ordMatrix(), expMatrix(Theta), list(intvec(1,0,0), intvec(0,1,0), intvec(0,0,1)));
+Lamb[1], Lamb[2], "  larger", Lamb[5], " smaller", Lamb[6], " images", Lamb[7], Lamb[8];
+"---- consequences";
+ideal SB = sagbi(PH); "lead(sagbi(B)):"; lead(SB);
+"target LM(phi(S)):", lead(PS)[1], lead(PS)[2], lead(PS)[3], "  predicted mu: x2, x2z, x2z2";
+ideal PS2 = PS[1], PS[2];
+"SGNF(phi(h2)^2, first two images, B) =", SGNF(PS[3], PS2, SB);
+"is z^2 in in(B)?", algebra_containment(z2, lead(SB)), "  is z in in(B)?", algebra_containment(z, lead(SB));
+"SGNF(phi(h2)^2, phi(S), B) =", SGNF(PS[3], PS, SB);
+poly t1 = PH[1]*PS[1]; poly t2 = PH[2]*PS[2] + PH[1]^3*PH[2];
+"SGNF of two further elements of J:", SGNF(t1, PS, SB), ",", SGNF(t2, PS, SB);
+"---- the ambient extension J*T, for contrast";
+option(redSB); ideal G = std(PS); "leading monomials of its reduced Groebner basis:"; lead(G);
+quit;

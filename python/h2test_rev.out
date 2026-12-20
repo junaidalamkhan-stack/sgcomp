@@ -1,0 +1,37 @@
+==== Example E (accept expected)
+  W valid: True   W' valid: True
+  result: ('ACCEPT', {'rank': 2, 'trace': [(1, 1, 2, '1'), (2, 2, 1, '1/2')]})
+  brute force, H-exponents <= 6 (corroboration only): (#monomials, violations) = (49, [])
+==== Example R (reject expected; witness x versus y^2)
+  W valid: True   W' valid: True
+  result: ('REJECT', {'kind': 'reversal', 'u_on_basis': [1, -2], 'basis_gen_indices': [1, 2], 'd': [1, -2], 'larger_in_source': [1, 0], 'smaller_in_source': [0, 2], 'image_of_larger': [1, 0], 'image_of_smaller': [0, 2], 'sign_W_d': 1, 'sign_Wp_Nd': -1, 'trace': []})
+  brute force, exponents <= 1 (all products of at most one copy of each generator): (4, [])
+==== Example A (accept expected; (H1) fails separately)
+  W valid: True   W' valid: True
+  result: ('ACCEPT', {'rank': 2, 'trace': [(1, 1, 2, '1'), (2, 2, 1, '1')]})
+==== Example F, mu (reject expected)
+  W valid: True   W' valid: True
+  result: ('REJECT', {'kind': 'reversal', 'u_on_basis': [1, -1], 'basis_gen_indices': [1, 2], 'd': [1, -1, 0], 'larger_in_source': [1, 0, 0], 'smaller_in_source': [0, 1, 0], 'image_of_larger': [1, 0, 0], 'image_of_smaller': [2, 0, 0], 'sign_W_d': 1, 'sign_Wp_Nd': -1, 'trace': []})
+==== Example F, nu (accept expected)
+  W valid: True   W' valid: True
+  nu exists (rank [G;N] = rank G): True
+  result: ('ACCEPT', {'rank': 2, 'trace': [(1, 1, 2, '1'), (2, 3, 1, '1')]})
+==== Example C, nu (accept expected)
+  W valid: True   W' valid: True
+  nu exists (rank [G;N] = rank G): True
+  result: ('ACCEPT', {'rank': 2, 'trace': [(1, 1, 2, '1'), (2, 2, 1, '2')]})
+==== nu-relation test on LM(H) = {x^2, xy, y^2}
+  images (u^2, uv, v^2) consistent: True
+  images (u^2, uv, u v^2) consistent: False
+==== Collision and reversal input (reject expected)
+  W valid: True   W' valid: True
+  result: ('REJECT', {'kind': 'reversal', 'u_on_basis': [1, -2], 'basis_gen_indices': [1, 2], 'd': [1, -2], 'larger_in_source': [1, 0], 'smaller_in_source': [0, 2], 'image_of_larger': [1, 0], 'image_of_smaller': [2, 0], 'sign_W_d': 1, 'sign_Wp_Nd': -1, 'trace': []})
+==== Pure collision input (reject expected, N d = 0)
+  W valid: True   W' valid: True
+  result: ('REJECT', {'kind': 'collision (N d = 0)', 'u_on_basis': [1], 'basis_gen_indices': [1], 'd': [0, 1], 'larger_in_source': [0, 1], 'smaller_in_source': [0, 0], 'image_of_larger': [0, 0], 'image_of_smaller': [0, 0], 'sign_W_d': 1, 'sign_Wp_Nd': 0, 'trace': []})
+==== Rational source matrix (integralised internally), target deglex
+  W valid: True   W' valid: True
+  result: ('REJECT', {'kind': 'reversal', 'u_on_basis': [3, -4], 'basis_gen_indices': [1, 2], 'd': [3, -4], 'larger_in_source': [3, 0], 'smaller_in_source': [0, 4], 'image_of_larger': [3, 0], 'image_of_smaller': [0, 4], 'sign_W_d': 1, 'sign_Wp_Nd': -1, 'trace': []})
+==== L = {0} (accept)
+  W valid: True   W' valid: True
+  result: ('ACCEPT', {'rank': 0, 'trace': []})

@@ -1,0 +1,49 @@
+// Singular session output, 2026-12-20T07:39Z, test_examples_python_inputs.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+==== Example E
+  result:   ACCEPT rank=2
+  expected: ACCEPT rank=2
+  match: 1
+==== Example R
+  result:   REJECT reversal u=1,-2 larger=1,0 smaller=0,2
+  expected: REJECT reversal u=1,-2 larger=1,0 smaller=0,2
+  match: 1
+==== Example A
+  result:   ACCEPT rank=2
+  expected: ACCEPT rank=2
+  match: 1
+==== Example F, mu
+  result:   REJECT reversal u=1,-1 larger=1,0,0 smaller=0,1,0
+  expected: REJECT reversal u=1,-1 larger=1,0,0 smaller=0,1,0
+  match: 1
+==== Example F, nu
+  result:   ACCEPT rank=2
+  expected: ACCEPT rank=2
+  match: 1
+==== Example C, nu
+  result:   ACCEPT rank=2
+  expected: ACCEPT rank=2
+  match: 1
+==== nu-relation test: expected 1, 0
+1
+0
+==== Collision and reversal
+  result:   REJECT reversal u=1,-2 larger=1,0 smaller=0,2
+  expected: REJECT reversal u=1,-2 larger=1,0 smaller=0,2
+  match: 1
+==== Pure collision
+  result:   REJECT collision u=1 larger=0,1 smaller=0,0
+  expected: REJECT collision u=1 larger=0,1 smaller=0,0
+  match: 1
+==== Rational source matrix
+  result:   REJECT reversal u=3,-4 larger=3,0 smaller=0,4
+  expected: REJECT reversal u=3,-4 larger=3,0 smaller=0,4
+  match: 1
+==== Large witness (bigint path)
+  result:   REJECT reversal u=-1073741823,1073741825 larger=0, 3221225475 smaller=3221225469, 0
+  expected: REJECT reversal u=-1073741823,1073741825 larger=0, 3221225475 smaller=3221225469, 0
+  match: 1
+==== L = {0}
+  result:   ACCEPT rank=0
+  expected: ACCEPT rank=0
+  match: 1
