@@ -1,6 +1,6 @@
 # sgcomp: SAGBI–Gröbner bases under polynomial composition with two monomial orders
 
-This repository holds a SINGULAR library (`sgcomp.lib`, version 0.2) and reproducible experiments that accompany the manuscript
+This repository holds a SINGULAR library (`sgcomp.lib`, version 0.2.1) and reproducible experiments that accompany the manuscript
 
 > J. A. Khan, *SAGBI–Gröbner bases under polynomial composition with two monomial orders*, manuscript (2026).
 
@@ -94,10 +94,24 @@ Each script has a matching `.out` file containing the actual session output from
 | `exF_kanwal_khan_necessity.sing` | Ex. 7.7 | (H2) fails for μ, but the ν-version holds. |
 | `exR_lex_to_deglex.sing` | Ex. 7.8 | Lex to deglex on R. Every generator passes, but the monoid fails with witness x versus y². |
 | `exW_subalgebra_vs_ambient.sing` | Ex. 7.9 | Transport inside B = K[u,uv] holds while the ambient Gröbner basis fails, because the leading monomials are not coprime. |
+| `exN_relation_nu.sing` | Ex. 4.5 | Initial monoids with the relation m₁m₃ = m₂². In (a) the relation is respected and the ν-version holds; in (b) the rank test shows that no ν exists. |
 | `exK_discard_zero_fixed_A.sing` | Rem. 6.5, §9 | Discarding zero images for a fixed A: the control A = K[x−y], and A = R with φ(x) = φ(y) = u, where the natural candidate condition holds but {x+y³, y²} does not transport. |
 | `paper_appendix/sg_examples.sing` | earlier draft | The combined example script printed in the appendix of the Stage 3 draft, unchanged, with its log. |
 
 `python/h2test_rev.py` is the reference implementation of Algorithm 5.4 (Remark 5.8 of the paper); it follows the pseudocode line by line. `h2test_rev.out` is its output.
+
+### Statement numbers in the short version of the paper
+
+The numbers above refer to the full version. In the short version they are:
+
+| full version | short version |
+|---|---|
+| Theorems A, B, C, E | Theorems 3.1, 3.5, 3.7, 5.1 |
+| Algorithm 5.4, Theorem 5.5 | Theorem 4.2 |
+| Example 4.5 | Example 3.9 |
+| Examples 7.2, 7.3, 7.5, 7.7, 7.8, 7.9 | Examples 6.1–6.6 |
+| Examples 7.4 and 7.6, Remark 5.8 | not included |
+| Proposition 6.2; Remark 6.5 and §9 | Proposition 5.2; §8 |
 
 ## Tests (`tests/`)
 
@@ -116,6 +130,7 @@ The script reruns every example and test in place and reports any SINGULAR error
 
 ## Changes
 
+* **0.2.1 (December 2026).** `nuCriterion` stopped with a SINGULAR error when no monoid map ν exists; it now reports this case. The other procedures are unchanged, and so are all archived results. New example `exN`. The README gives the statement numbers of the short version of the paper.
 * **0.2 (December 2026).** Exact arithmetic for intermediate products and witnesses. In 0.1, products in `decideOrder` were formed as 32-bit machine integers before conversion, and the witness was built in `intvec` arithmetic, so inputs with products beyond 2³¹ could give a wrong answer or an internal error. All results on the archived inputs are unchanged. New: overflow guard in `decideH2`, large-entry tests, `--big` cross-check, example `exK`.
 * **0.1 (December 2026).** First version.
 

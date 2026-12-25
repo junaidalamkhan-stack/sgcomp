@@ -1,5 +1,5 @@
 ////////////////////////////////////////////////////////////////////////////
-version="version sgcomp.lib 0.2 Dec_2026 ";
+version="version sgcomp.lib 0.2.1 Dec_2026 ";
 category="Commutative Algebra";
 info="
 LIBRARY:  sgcomp.lib   SAGBI-Groebner bases under polynomial composition
@@ -618,11 +618,13 @@ EXAMPLE: example nuCriterion; shows an example"
   intmat Wp = ordMatrix();
   int ex = nuExists(G, N); list res;
   if (ex) { res = decideOrder(W, Wp, G, N); }
-  int ok = ex && (res[1] == "ACCEPT");
+  int ok = 0;                          // && is not short-circuit: res may be empty
+  if (ex) { ok = (res[1] == "ACCEPT"); }
   if (printlevel >= 0)
   {
     "// nu exists (rank [G;N] = rank G):", ex;
     if (ex) { "// (H2_nu):", res[1]; }
+    else    { "// => LM(phi(f)) does not depend only on LM(f) (Theorem C)"; }
     if (ok) { "// => LM(phi(f)) = nu(LM(f)) on A; SG-bases transport (Theorem C)"; }
   }
   return(list(ok, ex, res));

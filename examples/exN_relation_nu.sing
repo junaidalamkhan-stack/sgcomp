@@ -1,0 +1,25 @@
+// Example N (paper, Example 4.5; short version, Example 3.9):
+// initial monoids that are not free; the generators satisfy m1*m3 = m2^2.
+// Uses the rank test of nuExists: nu exists iff rank [G;N] = rank G.
+LIB "sgcomp.lib";
+"---- (a) relation respected: lex z>x>y, H = {z^2, z(x+y), (x+y)^2}, y -> y+x^2";
+ring sa = 0,(z,x,y),lp;
+ideal H = z^2, z*(x+y), (x+y)^2; ideal V = maxideal(1); list SDa = sourceData(H);
+"source leading monomials:", lead(H)[1], lead(H)[2], lead(H)[3];
+map f = sa, z, x, y+x^2; ideal PH = f(H); ideal Th = f(V);
+"target leading monomials:", lead(PH)[1], lead(PH)[2], leadmonom(PH[3]);
+"mu:"; list L1 = muCriterion(SDa, Th, PH);
+"nu:"; list L2 = nuCriterion(SDa, PH);
+"---- (b) relation violated: A = K[x^2,xy,y^2], phi = id, lex y>x to lex x>y";
+ring sb = 0,(y,x),lp;
+ideal H = x^2, x*y, y^2+x^2; list SDb = sourceData(H);
+ideal Hm = x^2, x*y, y^2;    list SDm = sourceData(Hm);
+"source leading monomials:", lead(H)[1], lead(H)[2], lead(H)[3];
+ring tb = 0,(x,y),lp;
+map id = sb, y, x; ideal PH = id(H); ideal PHm = id(Hm);
+"target leading monomials:", lead(PH)[1], lead(PH)[2], lead(PH)[3];
+"nu for H = {x^2, xy, y^2+x^2}:"; list M1 = nuCriterion(SDb, PH);
+"nu for H' = {x^2, xy, y^2}:";    list M2 = nuCriterion(SDm, PHm);
+if (size(M2[3]) >= 6) { "   witness exponents, coordinates (y,x):", M2[3][5], " > ", M2[3][6]; }
+"target leading monomials of h1*h3 and h2^2:", leadmonom(PH[1]*PH[3]), leadmonom(PH[2]^2);
+quit;

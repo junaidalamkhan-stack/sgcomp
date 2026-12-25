@@ -1,0 +1,24 @@
+// Singular session output, 2026-12-25T15:29Z, exN_relation_nu.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+---- (a) relation respected: lex z>x>y, H = {z^2, z(x+y), (x+y)^2}, y -> y+x^2
+source leading monomials: z2 zx x2
+target leading monomials: z2 zx2 x4
+mu:
+// (H1) on H: 0   failing indices: 2 3
+// (H2) on the monoid of LM(H): ACCEPT
+// => leading-monomial preservation on A fails (Theorem A)
+nu:
+// nu exists (rank [G;N] = rank G): 1
+// (H2_nu): ACCEPT
+// => LM(phi(f)) = nu(LM(f)) on A; SG-bases transport (Theorem C)
+---- (b) relation violated: A = K[x^2,xy,y^2], phi = id, lex y>x to lex x>y
+source leading monomials: x2 yx y2
+target leading monomials: x2 xy x2
+nu for H = {x^2, xy, y^2+x^2}:
+// nu exists (rank [G;N] = rank G): 0
+// => LM(phi(f)) does not depend only on LM(f) (Theorem C)
+nu for H' = {x^2, xy, y^2}:
+// nu exists (rank [G;N] = rank G): 1
+// (H2_nu): REJECT
+   witness exponents, coordinates (y,x): 1,1  >  0,2
+target leading monomials of h1*h3 and h2^2: x4 x2y2

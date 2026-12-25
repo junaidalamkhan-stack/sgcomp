@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying manuscript."
 title: "sgcomp: SAGBI-Groebner bases under polynomial composition with two monomial orders (SINGULAR library and experiments)"
-version: "0.2"
-date-released: "2026-12-20"
+version: "0.2.1"
+date-released: "2026-12-25"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/junaidalamkhan-stack/sgcomp"
 keywords:
