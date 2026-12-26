@@ -1,0 +1,31 @@
+// Example J: two computations that the paper quotes.
+// 1.  Short version, Example 6.1(7) (full version, Example 7.2(7)): the Groebner basis of the
+//     ambient extension JT, over Q, F_2, F_3, F_5, F_7 and Z, with an integral certificate.
+// 2.  Short version, Section 8 (full version, Section 9(1)): phi(x) = u, phi(y) = u^2; the
+//     standard monomials of the kernel do not form a monoid.
+option(redSB);
+"== 1. Reduced Groebner basis of JT, deglex x>z>y ==";
+proc gbJT(int c)
+{
+  ring r = c,(x,z,y),Dp;
+  poly h1 = x+z; poly h2 = x*z+y*z+x;
+  ideal PS = h1^2-h2, h1*h2, h2^2;
+  ideal G = std(PS);
+  "char", c, ": LM(phi(S_E)) =", lead(PS)[1], lead(PS)[2], lead(PS)[3], "  LM(GB(JT)) =", leadmonom(G[1]), leadmonom(G[2]), leadmonom(G[3]), leadmonom(G[4]), "  size", size(G);
+}
+gbJT(0); gbJT(2); gbJT(3); gbJT(5); gbJT(7);
+"== 1b. The same over the integers ==";
+ring rZ = integer,(x,z,y),Dp;
+poly h1 = x+z; poly h2 = x*z+y*z+x;
+ideal PS = h1^2-h2, h1*h2, h2^2;
+ideal G = std(PS); "leading terms with coefficients:", lead(G)[1], lead(G)[2], lead(G)[3], lead(G)[4]; G;
+"== 1c. Independent certificate: the elements of G are Z-combinations of phi(S_E) ==";
+ring rQ = 0,(x,z,y),Dp;
+poly h1 = x+z; poly h2 = x*z+y*z+x;
+ideal PS = h1^2-h2, h1*h2, h2^2; ideal G = std(PS);
+matrix T = lift(PS, G); ideal chk = ideal(matrix(PS)*T - matrix(G)); "PS*T - G = 0:", size(chk) == 0;
+G; print(T);
+"== 2. phi(x)=u, phi(y)=u^2, lex x>y ==";
+ring s4 = 0,(x,y),lp; ring t4 = 0,u,lp; map f4 = s4, u, u2; setring s4;
+ideal p = std(kernel(t4, f4)); "kernel:", p[1], "  NF(x) =", reduce(x,p), "  NF(x*x) =", reduce(x2,p);
+quit;

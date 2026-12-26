@@ -95,6 +95,7 @@ Each script has a matching `.out` file containing the actual session output from
 | `exR_lex_to_deglex.sing` | Ex. 7.8 | Lex to deglex on R. Every generator passes, but the monoid fails with witness x versus y². |
 | `exW_subalgebra_vs_ambient.sing` | Ex. 7.9 | Transport inside B = K[u,uv] holds while the ambient Gröbner basis fails, because the leading monomials are not coprime. |
 | `exN_relation_nu.sing` | Ex. 4.5 | Initial monoids with the relation m₁m₃ = m₂². In (a) the relation is respected and the ν-version holds; in (b) the rank test shows that no ν exists. |
+| `exJ_ambient_extension.sing` | Ex. 7.2(7), §9(1) | The Gröbner basis of the ambient extension JT over ℚ, 𝔽₂, 𝔽₃, 𝔽₅, 𝔽₇ and ℤ with an integral certificate, and the example φ(x) = u, φ(y) = u², whose standard monomials do not form a monoid. In the short version: Example 6.1(7) and §8. |
 | `exK_discard_zero_fixed_A.sing` | Rem. 6.5, §9 | Discarding zero images for a fixed A: the control A = K[x−y], and A = R with φ(x) = φ(y) = u, where the natural candidate condition holds but {x+y³, y²} does not transport. |
 | `paper_appendix/sg_examples.sing` | earlier draft | The combined example script printed in the appendix of the Stage 3 draft, unchanged, with its log. |
 
@@ -130,6 +131,7 @@ The script reruns every example and test in place and reports any SINGULAR error
 
 ## Changes
 
+* **26 December 2026.** New example `exJ`. The library is unchanged.
 * **0.2.1 (December 2026).** `nuCriterion` stopped with a SINGULAR error when no monoid map ν exists; it now reports this case. The other procedures are unchanged, and so are all archived results. New example `exN`. The README gives the statement numbers of the short version of the paper.
 * **0.2 (December 2026).** Exact arithmetic for intermediate products and witnesses. In 0.1, products in `decideOrder` were formed as 32-bit machine integers before conversion, and the witness was built in `intvec` arithmetic, so inputs with products beyond 2³¹ could give a wrong answer or an internal error. All results on the archived inputs are unchanged. New: overflow guard in `decideH2`, large-entry tests, `--big` cross-check, example `exK`.
 * **0.1 (December 2026).** First version.

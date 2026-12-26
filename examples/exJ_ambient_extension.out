@@ -1,0 +1,25 @@
+// Singular session output, 2026-12-26T08:38Z, exJ_ambient_extension.sing
+Singular for x86_64-Linux version 4.3.2 (4330, 64 bit) Apr  1 2024 04:44:00
+== 1. Reduced Groebner basis of JT, deglex x>z>y ==
+char 0 : LM(phi(S_E)) = x2 x2z x2z2   LM(GB(JT)) = x2 xzy xz3 z5   size 4
+char 2 : LM(phi(S_E)) = x2 x2z x2z2   LM(GB(JT)) = x2 xzy xz3 z5   size 4
+char 3 : LM(phi(S_E)) = x2 x2z x2z2   LM(GB(JT)) = x2 xzy xz3 z5   size 4
+char 5 : LM(phi(S_E)) = x2 x2z x2z2   LM(GB(JT)) = x2 xzy xz3 z5   size 4
+char 7 : LM(phi(S_E)) = x2 x2z x2z2   LM(GB(JT)) = x2 xzy xz3 z5   size 4
+== 1b. The same over the integers ==
+leading terms with coefficients: x2 xzy xz3 z5
+G[1]=x2+xz+z2-zy-x
+G[2]=xzy-z3+2z2y+xz-z2+zy+x
+G[3]=xz3-z4+3z3y-z2y2+3xz2-2z3+4z2y+3xz-z2+zy+x
+G[4]=z5-3z4y+3z3y2-z2y3+3z4-6z3y+3z2y2-xz2+4z3-6z2y+zy2-3xz+xy+2z2-2zy-2x
+== 1c. Independent certificate: the elements of G are Z-combinations of phi(S_E) ==
+PS*T - G = 0: 1
+G[1]=x2+xz+z2-zy-x
+G[2]=xzy-z3+2z2y+xz-z2+zy+x
+G[3]=xz3-z4+3z3y-z2y2+3xz2-2z3+4z2y+3xz-z2+zy+x
+G[4]=z5-3z4y+3z3y2-z2y3+3z4-6z3y+3z2y2-xz2+4z3-6z2y+zy2-3xz+xy+2z2-2zy-2x
+1,-z-1,xz-z2+zy+x-2z-1,xzy+z3-z2y+zy2+xz+xy+3z2-zy+x+4z-y+2,
+0,1,   -x+z+2,         -xy-z2+zy-x-2z+2y-1,                 
+0,0,   0,              0                                    
+== 2. phi(x)=u, phi(y)=u^2, lex x>y ==
+kernel: x2-y   NF(x) = x   NF(x*x) = y
